@@ -1,0 +1,19 @@
+# Radslut (line endings).
+#
+# Windows använder CRLF (\r\n) som radslut, Linux och macOS LF (\n). Utan regler
+# konverterar Git mellan dem beroende på varje dators inställningar, vilket ger
+# varningar och onödiga skillnader i diffar.
+#
+# Regeln nedan gör att textfiler alltid lagras med LF i repot och checkas ut med LF
+# på alla datorer. VS Code och .NET hanterar LF utan problem även i Windows.
+* text=auto eol=lf
+
+# Undantag: filer som Windows-verktyg förväntar sig med CRLF.
+*.sln text eol=crlf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+
+# Binärfiler ska aldrig konverteras.
+*.png binary
+*.jpg binary
+*.ico binary

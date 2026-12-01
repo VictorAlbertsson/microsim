@@ -1,0 +1,24 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Ordningen spelar roll: en fil kan bara använda det som definierats ovanför. -->
+    <Compile Include="Units.fs" />
+    <Compile Include="Tensor.fs" />
+    <Compile Include="Mesh.fs" />
+    <Compile Include="State.fs" />
+    <Compile Include="Part.fs" />
+    <Compile Include="Operation.fs" />
+    <Compile Include="Load.fs" />
+    <Compile Include="Process.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Microsim.Numerics\Microsim.Numerics.fsproj" />
+  </ItemGroup>
+
+</Project>
