@@ -15,6 +15,18 @@ let expectError (result: Result<'T, string>) (because: string) : unit =
     | Ok value -> failtestf "Förväntade Error (%s), fick Ok: %A" because value
     | Error _ -> ()
 
-/// Jämför två flyttal med relativ tolerans 1e-12.
+/// Jämför två flyttal med Expectos högsta noggrannhetsnivå (`Accuracy.veryHigh`).
 let expectClose (actual: float) (expected: float) (message: string) : unit =
     Expect.floatClose Accuracy.veryHigh actual expected message
+
+/// Kontrollerar att ett värde ligger i ett intervall. Används för rimlighetstester.
+let expectBetween (low: float) (high: float) (actual: float) (message: string) : unit =
+    Expect.isTrue (actual >= low && actual <= high) $"{message}: {actual:F1} ligger inte i [{low}, {high}]"
+
+/// Deformationsgradienten för valsning med tjockleksreduktion r i plant
+/// töjningstillstånd: tjockleken t₀ → t₀(1 − r), längden ökar så att volymen bevaras.
+let rollingDeformation (reduction: float) : Microsim.Core.Tensor2 =
+    Microsim.Core.Tensor2.create (1.0 / (1.0 - reduction)) 0.0 0.0 (1.0 - reduction)
+
+/// Materialet som används i testerna.
+let steel = Microsim.Core.Material.lowCarbonSteel

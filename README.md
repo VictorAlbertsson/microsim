@@ -27,6 +27,9 @@ och förklaringar av de begrepp som används:
 
 - [Steg 1: Kärntyperna](docs/design/01-karntyper.md): måttenheter, tensorer, nät,
   materialtillstånd, operationer och historik
+- [Steg 2: Materialmodellen](docs/design/02-materialmodell.md): materialdata,
+  töjningsmått, hållfasthet (Hall–Petch, Taylor), deformationshårdnande
+  (Kocks–Mecking) och hårdhet (Tabor)
 
 ## Kodkonventioner
 

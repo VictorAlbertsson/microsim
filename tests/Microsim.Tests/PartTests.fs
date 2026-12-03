@@ -28,7 +28,7 @@ let tests =
 
         test "plåten har ett tillstånd per element, lika i alla punkter" {
             let s = annealedIron ()
-            let part = expectOk (Part.plate (Units.mm 100.0) (Units.mm 2.0) 20 8 s)
+            let part = expectOk (Part.plate steel (Units.mm 100.0) (Units.mm 2.0) 20 8 s)
             Expect.equal part.State.Length (Mesh.elementCount part.Mesh) "ett per element"
             Expect.allEqual part.State s "samma tillstånd överallt"
         }

@@ -13,6 +13,10 @@
     <Compile Include="PartTests.fs" />
     <Compile Include="OperationTests.fs" />
     <Compile Include="ProcessTests.fs" />
+    <Compile Include="StrainTests.fs" />
+    <Compile Include="HardeningTests.fs" />
+    <Compile Include="StrengthTests.fs" />
+    <Compile Include="MaterialModelTests.fs" />
     <Compile Include="Program.fs" />
   </ItemGroup>
 

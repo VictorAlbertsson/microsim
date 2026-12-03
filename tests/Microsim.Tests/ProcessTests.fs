@@ -9,7 +9,7 @@ open Microsim.Tests.Helpers
 /// Stegen innehåller ingen riktig fysik – operationerna är inte implementerade än.
 let private sampleHistory () =
     let s = PartTests.annealedIron ()
-    let plate nx = expectOk (Part.plate (Units.mm 100.0) (Units.mm 2.0) nx 2 s)
+    let plate nx = expectOk (Part.plate steel (Units.mm 100.0) (Units.mm 2.0) nx 2 s)
     let step nx =
         { Operation = expectOk (Operation.rolling 0.1)
           Loads = [||]

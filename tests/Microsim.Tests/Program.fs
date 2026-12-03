@@ -17,6 +17,10 @@ let allTests =
         PartTests.tests
         OperationTests.tests
         ProcessTests.tests
+        StrainTests.tests
+        HardeningTests.tests
+        StrengthTests.tests
+        MaterialModelTests.tests
     ]
 
 [<EntryPoint>]

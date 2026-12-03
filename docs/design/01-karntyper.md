@@ -560,7 +560,8 @@ under ett steg. Det är `PointLoad`:
 ```fsharp
 /// Vad en operation utsätter en materialpunkt för under ett steg.
 type PointLoad = {
-    /// Formändringen under steget, ΔF. Ny F = ΔF · gammal F.
+    /// Den *plastiska* formändringen under steget, ΔF. Ny F = ΔF · gammal F.
+    /// (Preciserat i steg 2: operationen skiljer elastiskt från plastiskt.)
     DeformationIncrement: Tensor2
     /// Hur lång tid steget tar (för töjningshastighet och tidsberoende processer).
     Duration: float<s>

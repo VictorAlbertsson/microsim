@@ -11,9 +11,14 @@
     <Compile Include="Tensor.fs" />
     <Compile Include="Mesh.fs" />
     <Compile Include="State.fs" />
+    <Compile Include="Material.fs" />
     <Compile Include="Part.fs" />
     <Compile Include="Operation.fs" />
     <Compile Include="Load.fs" />
+    <Compile Include="Strain.fs" />
+    <Compile Include="Hardening.fs" />
+    <Compile Include="Strength.fs" />
+    <Compile Include="MaterialModel.fs" />
     <Compile Include="Process.fs" />
   </ItemGroup>
 

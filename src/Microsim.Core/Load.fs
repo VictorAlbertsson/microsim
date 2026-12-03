@@ -18,8 +18,12 @@ type PointLoad =
     {
       /// sv: deformationsinkrement (deformationsökning)
       ///
-      /// Formändringen under steget, ΔF. Ny deformationsgradient = ΔF · gammal.
-      /// Enhetstensorn betyder ingen formändring (t.ex. vid glödgning).
+      /// Den *plastiska* formändringen under steget, ΔF. Ny deformationsgradient =
+      /// ΔF · gammal. Enhetstensorn betyder ingen formändring (t.ex. vid glödgning).
+      ///
+      /// Operationen ansvarar för att skilja elastisk från plastisk deformation;
+      /// här ingår bara den plastiska delen. Plastisk deformation bevarar volymen,
+      /// så det ΔF = 1. Se docs/design/02-materialmodell.md, avsnitt 3.
       DeformationIncrement: Tensor2
 
       /// sv: varaktighet

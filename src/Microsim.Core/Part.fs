@@ -12,6 +12,12 @@ namespace Microsim.Core
 /// inte något kompilatorn kontrollerar – F#-arrayer kan tekniskt sett ändras.
 type Part =
     {
+      /// sv: material
+      ///
+      /// Materialdata (konstanter). Det som ändras under processen finns i State.
+      Material: Material
+      /// sv: nät
+      ///
       /// Geometrin.
       Mesh: Mesh
       /// Ett tillstånd per element, i samma ordning som elementen i nätet.
@@ -23,6 +29,7 @@ module Part =
     ///
     /// Rektangulär plåt (tvärsnitt längd × tjocklek) med samma tillstånd i alla punkter.
     let plate
+        (material: Material)
         (length: float<m>)
         (thickness: float<m>)
         (nx: int)
@@ -31,5 +38,6 @@ module Part =
         : Result<Part, string> =
         Mesh.rectangle length thickness nx ny
         |> Result.map (fun mesh ->
-            { Mesh = mesh
+            { Material = material
+              Mesh = mesh
               State = Array.create (Mesh.elementCount mesh) initial })

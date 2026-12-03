@@ -5,9 +5,7 @@ open Expecto
 open Microsim.Core
 open Microsim.Tests.Helpers
 
-/// Deformationsgradienten för valsning med tjockleksreduktion r i plant
-/// töjningstillstånd: tjockleken t₀ → t₀(1 − r), längden ökar så att volymen bevaras.
-let private rollingF (r: float) = Tensor2.create (1.0 / (1.0 - r)) 0.0 0.0 (1.0 - r)
+let private rollingF = rollingDeformation
 
 let private tolerance = 1e-12
 
